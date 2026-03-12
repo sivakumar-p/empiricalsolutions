@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Empirical Solutions — Evidence-Based Agile Coaching</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --teal:    #028090;
+    --seafoam: #00A896;
+    --mint:    #02C39A;
+    --navy:    #12263A;
+    --navy2:   #1A3347;
+    --white:   #FFFFFF;
+    --offwhite:#F4F8F9;
+    --lightg:  #E0EAED;
+    --mid:     #4A6572;
+    --dark:    #1A2E3B;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(18,38,58,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(2,128,144,0.2);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    letter-spacing: 0.12em; color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--mint); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--lightg);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--mint); }
+  .nav-cta {
+    background: var(--teal); color: var(--white);
+    padding: 0.55rem 1.4rem; border-radius: 3px;
+    font-family: 'Syne', sans-serif; font-size: 0.78rem;
+    font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--mint); transform: translateY(-1px); }
+
+  /* ─── HERO ────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+    background: var(--navy);
+    padding: 7rem 4rem 4rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 70% at 80% 30%, rgba(2,128,144,0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(0,168,150,0.1) 0%, transparent 60%);
+  }
+  /* grid lines */
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(2,128,144,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(2,128,144,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-inner {
+    position: relative; max-width: 900px;
+    display: flex; flex-direction: column; gap: 1.6rem;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--mint); font-weight: 500;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 2px; background: var(--mint);
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800; line-height: 1.05;
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title .accent { color: var(--mint); }
+  .hero-sub {
+    font-size: 1.15rem; color: var(--lightg);
+    max-width: 560px; line-height: 1.7; font-weight: 300;
+    opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn-primary {
+    background: var(--teal); color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 3px;
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.2s;
+    border: 2px solid var(--teal);
+  }
+  .btn-primary:hover { background: var(--mint); border-color: var(--mint); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 3px;
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.2s;
+    border: 2px solid rgba(255,255,255,0.25);
+  }
+  .btn-ghost:hover { border-color: var(--mint); color: var(--mint); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+    padding-top: 1rem; border-top: 1px solid rgba(2,128,144,0.3);
+    opacity: 0; animation: fadeUp 0.8s 1.0s forwards;
+  }
+  .hero-stat { display: flex; flex-direction: column; gap: 0.2rem; }
+  .hero-stat .val {
+    font-family: 'Syne', sans-serif; font-size: 2.2rem;
+    font-weight: 800; color: var(--mint); line-height: 1;
+  }
+  .hero-stat .lbl { font-size: 0.75rem; color: var(--mid); letter-spacing: 0.05em; }
+
+  /* ─── SECTIONS ────────────────────────────────────── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--mint); font-weight: 600; margin-bottom: 1.2rem;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 28px; height: 2px; background: var(--mint);
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+    line-height: 1.15; margin-bottom: 1.2rem;
+  }
+  .section-body {
+    font-size: 1.05rem; color: var(--lightg);
+    line-height: 1.75; font-weight: 300; max-width: 580px;
+  }
+
+  /* ─── ABOUT ───────────────────────────────────────── */
+  #about { background: var(--offwhite); color: var(--dark); }
+  #about .section-title { color: var(--navy); }
+  #about .section-body { color: var(--mid); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto;
+  }
+  .about-card {
+    background: var(--navy);
+    border-radius: 6px; padding: 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .about-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--mint));
+  }
+  .about-name {
+    font-family: 'Syne', sans-serif; font-size: 2rem;
+    font-weight: 800; color: var(--white); margin-bottom: 0.3rem;
+  }
+  .about-role { color: var(--mint); font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .about-creds { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; }
+  .cred-item {
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 0.9rem; color: var(--lightg);
+  }
+  .cred-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal); flex-shrink: 0;
+  }
+  .about-text { display: flex; flex-direction: column; gap: 1.5rem; }
+  .about-para {
+    font-size: 1rem; color: var(--mid); line-height: 1.8; font-weight: 300;
+    padding-left: 1.2rem; border-left: 3px solid var(--teal);
+  }
+
+  /* ─── SERVICES ────────────────────────────────────── */
+  #services { background: var(--navy); }
+  .services-header { max-width: 1100px; margin: 0 auto 3rem; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .service-card {
+    background: var(--navy2); border-radius: 6px;
+    padding: 2rem; position: relative; overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: 1px solid rgba(2,128,144,0.15);
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    border-color: rgba(2,128,144,0.5);
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--mint));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 44px; height: 44px; border-radius: 8px;
+    background: rgba(2,128,144,0.2); display: grid; place-items: center;
+    margin-bottom: 1.2rem; font-size: 1.3rem;
+  }
+  .service-title {
+    font-family: 'Syne', sans-serif; font-size: 1.05rem;
+    font-weight: 700; margin-bottom: 0.75rem; color: var(--white);
+  }
+  .service-body { font-size: 0.88rem; color: var(--mid); line-height: 1.7; }
+
+  /* ─── WHY US ──────────────────────────────────────── */
+  #why { background: var(--dark); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; max-width: 1100px; margin: 3rem auto 0;
+  }
+  .why-card {
+    background: var(--navy2); border-radius: 6px;
+    padding: 2rem 2rem 2rem 2.5rem;
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(2,196,154,0.1);
+    transition: border-color 0.25s;
+  }
+  .why-card:hover { border-color: rgba(2,196,154,0.4); }
+  .why-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; bottom: 0; width: 4px;
+    background: linear-gradient(180deg, var(--teal), var(--mint));
+  }
+  .why-num {
+    font-family: 'Syne', sans-serif; font-size: 3rem;
+    font-weight: 800; color: rgba(2,195,154,0.2);
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .why-title {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem;
+    font-weight: 700; margin-bottom: 0.6rem; color: var(--white);
+  }
+  .why-body { font-size: 0.9rem; color: var(--mid); line-height: 1.7; }
+
+  /* ─── RESULTS ─────────────────────────────────────── */
+  #results { background: var(--navy); overflow: hidden; }
+  .results-inner { max-width: 1100px; margin: 0 auto; }
+  .results-stats {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 1.5rem; margin-bottom: 4rem;
+  }
+  .stat-box {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--seafoam) 100%);
+    border-radius: 6px; padding: 2rem;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .stat-box:hover { transform: scale(1.04); }
+  .stat-val {
+    font-family: 'Syne', sans-serif; font-size: 2.8rem;
+    font-weight: 800; color: var(--white); line-height: 1; margin-bottom: 0.5rem;
+  }
+  .stat-lbl { font-size: 0.82rem; color: rgba(255,255,255,0.85); line-height: 1.4; }
+  .results-bottom { display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; align-items: start; }
+  .timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .timeline-heading {
+    font-family: 'Syne', sans-serif; font-size: 1.3rem;
+    font-weight: 700; margin-bottom: 1.5rem; color: var(--white);
+  }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 6.5rem; top: 3.2rem; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, var(--teal), rgba(2,128,144,0.1));
+  }
+  .tl-item { display: flex; gap: 1rem; padding: 0 0 1.5rem 0; position: relative; }
+  .tl-year {
+    width: 6rem; flex-shrink: 0; text-align: right;
+    font-size: 0.78rem; font-weight: 700; color: var(--teal);
+    padding-top: 0.15rem;
+  }
+  .tl-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--teal); flex-shrink: 0; margin-top: 0.1rem;
+    border: 2px solid var(--navy);
+    position: relative; z-index: 1;
+  }
+  .tl-dot.active { background: var(--mint); box-shadow: 0 0 0 4px rgba(2,195,154,0.2); }
+  .tl-content { flex: 1; }
+  .tl-role { font-weight: 600; font-size: 0.95rem; color: var(--white); }
+  .tl-org { font-size: 0.82rem; color: var(--mid); font-style: italic; margin-top: 0.1rem; }
+
+  .skills-panel {
+    background: var(--navy2); border-radius: 6px; padding: 1.8rem;
+    border: 1px solid rgba(2,128,144,0.15);
+  }
+  .skills-title {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem;
+    font-weight: 700; margin-bottom: 1.5rem; color: var(--white);
+  }
+  .skill-row { margin-bottom: 1rem; }
+  .skill-name { font-size: 0.83rem; color: var(--lightg); margin-bottom: 0.35rem; }
+  .skill-bar-bg { height: 6px; background: rgba(2,128,144,0.15); border-radius: 3px; overflow: hidden; }
+  .skill-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--teal), var(--mint));
+    border-radius: 3px; width: 0;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ─── PROCESS ─────────────────────────────────────── */
+  #process { background: var(--offwhite); color: var(--dark); }
+  #process .section-title { color: var(--navy); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(5,1fr);
+    gap: 1rem; max-width: 1100px; margin: 3rem auto 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: ''; position: absolute;
+    top: 2.2rem; left: 10%; right: 10%; height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--mint));
+    z-index: 0;
+  }
+  .step-card {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 1rem; position: relative; z-index: 1;
+  }
+  .step-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--teal); color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.15rem; display: grid; place-items: center;
+    border: 3px solid var(--offwhite);
+    box-shadow: 0 0 0 2px var(--teal);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .step-card:hover .step-num { background: var(--mint); transform: scale(1.1); }
+  .step-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+  .step-body { font-size: 0.82rem; color: var(--mid); line-height: 1.6; }
+  .process-options {
+    max-width: 1100px; margin: 2.5rem auto 0;
+    padding: 1.5rem 2rem; border-radius: 6px;
+    background: var(--navy); display: flex; gap: 2rem; flex-wrap: wrap;
+    align-items: center;
+  }
+  .process-options-label {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--white); white-space: nowrap;
+  }
+  .option-tags { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .option-tag {
+    background: rgba(2,128,144,0.25); color: var(--mint);
+    padding: 0.35rem 0.9rem; border-radius: 2px;
+    font-size: 0.8rem; font-weight: 500; border: 1px solid rgba(2,128,144,0.4);
+  }
+
+  /* ─── CONTACT ─────────────────────────────────────── */
+  #contact {
+    background: var(--navy);
+    position: relative; overflow: hidden;
+    text-align: center; padding: 8rem 4rem;
+  }
+  #contact::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 50% 60% at 50% 100%, rgba(2,128,144,0.22) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .contact-inner { position: relative; max-width: 700px; margin: 0 auto; }
+  .contact-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800; line-height: 1.1; margin-bottom: 1rem;
+  }
+  .contact-sub { color: var(--lightg); font-size: 1.05rem; margin-bottom: 3rem; font-weight: 300; }
+  .contact-cards {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1rem; margin-bottom: 2.5rem;
+  }
+  .contact-card {
+    background: var(--navy2); border-radius: 6px; padding: 1.4rem 1.6rem;
+    display: flex; align-items: center; gap: 1rem;
+    border: 1px solid rgba(2,128,144,0.15); text-align: left;
+    text-decoration: none; color: var(--white);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .contact-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: rgba(2,128,144,0.2); display: grid; place-items: center;
+    font-size: 1.1rem; flex-shrink: 0; color: var(--mint);
+  }
+  .contact-card-label { font-size: 0.7rem; color: var(--mid); letter-spacing: 0.08em; text-transform: uppercase; }
+  .contact-card-val { font-size: 0.92rem; font-weight: 500; margin-top: 0.15rem; }
+  .cta-block {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--seafoam) 100%);
+    border-radius: 6px; padding: 1.8rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .cta-block-text { text-align: left; }
+  .cta-block-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; }
+  .cta-block-sub { font-size: 0.85rem; color: rgba(255,255,255,0.8); margin-top: 0.25rem; }
+  .btn-white {
+    background: var(--white); color: var(--navy);
+    padding: 0.75rem 1.8rem; border-radius: 3px;
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; white-space: nowrap;
+    transition: transform 0.15s;
+  }
+  .btn-white:hover { transform: scale(1.03); }
+
+  /* ─── FOOTER ──────────────────────────────────────── */
+  footer {
+    background: #0b1a28; padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(2,128,144,0.15);
+    font-size: 0.78rem; color: var(--mid);
+  }
+  footer a { color: var(--teal); text-decoration: none; }
+
+  /* ─── ANIMATIONS ──────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ─── RESPONSIVE ──────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 6rem 1.5rem 3rem; }
+    .about-grid, .results-bottom, .why-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .results-stats { grid-template-columns: repeat(2,1fr); }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .contact-cards { grid-template-columns: 1fr; }
+    .cta-block { flex-direction: column; text-align: center; }
+    .cta-block-text { text-align: center; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">EMPIRICAL<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#process">Process</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book a Call</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Evidence-Based Agile Coaching &amp; Delivery · Netherlands</div>
+    <h1 class="hero-title">
+      Agile coaching<br>that's <span class="accent">measurable,</span><br>not motivational.
+    </h1>
+    <p class="hero-sub">
+      Empirical Solutions delivers context-driven Agile coaching, interim Scrum Mastery, and AI-enhanced delivery. Every engagement begins with a maturity assessment and tracked outcomes.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a Free Discovery Call</a>
+      <a href="#services" class="btn-ghost">See Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="val">18+</span><span class="lbl">Years in Technology</span></div>
+      <div class="hero-stat"><span class="val">12</span><span class="lbl">Years Coaching</span></div>
+      <div class="hero-stat"><span class="val">14</span><span class="lbl">Squads at ING</span></div>
+      <div class="hero-stat"><span class="val">8+</span><span class="lbl">Organisations Coached</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-card reveal">
+      <div class="about-name">Siva</div>
+      <div class="about-role">Sivakumar Periasamy · Founder &amp; Agile Consultant</div>
+      <div style="height:1px;background:rgba(2,128,144,0.3);margin-bottom:1.2rem;"></div>
+      <div class="about-creds">
+        <div class="cred-item"><div class="cred-dot"></div>CSM — Certified Scrum Master (Scrum Alliance)</div>
+        <div class="cred-item"><div class="cred-dot"></div>SA — SAFe Agilist (Scaled Agile)</div>
+        <div class="cred-item"><div class="cred-dot"></div>Advanced Scrum Master (Thoughtworks · Xebia)</div>
+        <div class="cred-item"><div class="cred-dot"></div>MCA — Master of Computer Applications</div>
+        <div class="cred-item"><div class="cred-dot"></div>19 Yrs in Tech · 12 Yrs Dedicated Coaching</div>
+        <div class="cred-item"><div class="cred-dot"></div>🇳🇱 Dutch National · Hoofddorp, Netherlands</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title" style="color:var(--navy);">Built on conviction,<br>proven in delivery.</h2>
+      <div class="about-para reveal reveal-delay-1">
+        Empirical Solutions was founded on a simple conviction: Agile coaching should be measurable, not motivational. Every engagement starts with a structured maturity assessment, a tailored coaching plan, and tracked progress against agreed outcomes.
+      </div>
+      <div class="about-para reveal reveal-delay-2">
+        With a background as a .NET developer and technical lead at Siemens, Siva bridges the gap between Agile theory and real engineering delivery — coaching TDD, CI/CD and refactoring from first-hand experience.
+      </div>
+      <div class="about-para reveal reveal-delay-3">
+        Previously delivering at ING, HCL Technologies, Prodapt, Cognizant and Siemens, Empirical Solutions brings that depth to Dutch and European organisations as a lean, context-driven freelance practice.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Six ways we can<br>work together.</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">👥</div>
+      <div class="service-title">Interim Scrum Master</div>
+      <div class="service-body">Embedded, hands-on Scrum Mastery for teams in transition or scaling phases. Ceremony facilitation, impediment escalation, DoR/DoD coaching and sprint health metrics.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">📈</div>
+      <div class="service-title">Agile Coaching</div>
+      <div class="service-body">Context-driven coaching with maturity assessments, time-boxed roadmaps and tracked outcomes. Specialities: Kanban transitions, Scrum of Scrums and SAFe adoption.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">⚙️</div>
+      <div class="service-title">Workflow Optimisation</div>
+      <div class="service-body">Value stream mapping, flow efficiency analysis and Azure DevOps / JIRA dashboard design for data-driven QBR and PI planning decisions.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">🤖</div>
+      <div class="service-title">AI Prompt Engineering</div>
+      <div class="service-body">Prompt-engineered reporting templates and GenAI integration strategies. Proven to reduce sprint reporting overhead by ~40%. Supports LLM-powered delivery tooling.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-4">
+      <div class="service-icon">📊</div>
+      <div class="service-title">Maturity Assessments</div>
+      <div class="service-body">Structured team and programme health checks with prioritised, actionable transformation roadmaps. Joint assessments modelled on Thoughtworks methodology.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-5">
+      <div class="service-icon">⚡</div>
+      <div class="service-title">Technical Agility Coaching</div>
+      <div class="service-body">TDD, CI/CD, pair programming and refactoring coaching grounded in 10 years of hands-on .NET development. Bridges Agile practice and engineering excellence.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Why Empirical Solutions</div>
+    <h2 class="section-title">Four things that<br>set us apart.</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-num">01</div>
+      <div class="why-title">Outcome-First Coaching</div>
+      <div class="why-body">Every engagement begins with a maturity assessment and a measurable coaching plan. Progress is tracked against agreed outcomes — not just participation.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-num">02</div>
+      <div class="why-title">Engineering Credibility</div>
+      <div class="why-body">10+ years as a .NET developer and tech lead means coaching TDD, CI/CD and refactoring from lived experience, not just theory.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-num">03</div>
+      <div class="why-title">AI-Enhanced Delivery</div>
+      <div class="why-body">Prompt-engineered templates cut sprint reporting overhead by ~40%. GenAI integration within delivery pipelines is a core capability, not a buzzword.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-num">04</div>
+      <div class="why-title">Scalable Agile at Depth</div>
+      <div class="why-body">Led Scrum of Scrums across 14 squads at ING. Comfortable at team level and at programme/PI level within SAFe and Spotify-model environments.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="results-inner">
+    <div class="section-label">Proven Impact</div>
+    <h2 class="section-title reveal">Numbers that<br>speak for themselves.</h2>
+    <div class="results-stats">
+      <div class="stat-box reveal"><div class="stat-val">~40%</div><div class="stat-lbl">Reduction in sprint reporting overhead via AI prompt engineering</div></div>
+      <div class="stat-box reveal reveal-delay-1"><div class="stat-val">14</div><div class="stat-lbl">Squads coordinated in Scrum of Scrums at ING Netherlands</div></div>
+      <div class="stat-box reveal reveal-delay-2"><div class="stat-val">6 wks</div><div class="stat-lbl">To measurable cycle-time improvement after Kanban transition</div></div>
+      <div class="stat-box reveal reveal-delay-3"><div class="stat-val">8+</div><div class="stat-lbl">Organisations coached across EU &amp; India</div></div>
+    </div>
+    <div class="results-bottom">
+      <div>
+        <div class="timeline-heading">Career Timeline</div>
+        <div class="timeline">
+          <div class="tl-item reveal">
+            <div class="tl-year">2005–2015</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-role">Developer → Tech Lead → Scrum Master</div>
+              <div class="tl-org">Siemens Technology &amp; Services · Chennai</div>
+            </div>
+          </div>
+          <div class="tl-item reveal reveal-delay-1">
+            <div class="tl-year">2016–2018</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-role">Scrum Master / Agile Delivery Lead</div>
+              <div class="tl-org">Cognizant — Hartford, Liberty Mutual, S&amp;P Global</div>
+            </div>
+          </div>
+          <div class="tl-item reveal reveal-delay-2">
+            <div class="tl-year">2021–2022</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-role">Scrum Master / Agile Delivery Lead</div>
+              <div class="tl-org">Prodapt — Virgin Media, Liberty Global · Netherlands</div>
+            </div>
+          </div>
+          <div class="tl-item reveal reveal-delay-3">
+            <div class="tl-year">2022–2025</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-role">Scrum Master / Agile Delivery Lead</div>
+              <div class="tl-org">HCL Technologies @ ING Netherlands (14 squads)</div>
+            </div>
+          </div>
+          <div class="tl-item reveal reveal-delay-4">
+            <div class="tl-year">2025–Now</div>
+            <div class="tl-dot active"></div>
+            <div class="tl-content">
+              <div class="tl-role">Founder &amp; Agile Consultant</div>
+              <div class="tl-org">Empirical Solutions — Freelance · Netherlands</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="skills-panel reveal">
+        <div class="skills-title">Core Skills</div>
+        <div class="skill-row">
+          <div class="skill-name">Scrum Mastery</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="100"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Agile Coaching</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="100"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Kanban &amp; Flow</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="100"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Facilitation</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="100"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">SAFe / Scaled Agile</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="80"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">AI Prompt Engineering</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="80"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">TDD / CI/CD Coaching</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="80"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">DORA Metrics</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="80"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Engagement Model</div>
+    <h2 class="section-title" style="color:var(--navy);">How we work<br>together.</h2>
+  </div>
+  <div class="process-steps">
+    <div class="step-card reveal">
+      <div class="step-num">1</div>
+      <div class="step-title">Discovery Call</div>
+      <div class="step-body">30-minute no-obligation call to understand your team's context, challenges and goals.</div>
+    </div>
+    <div class="step-card reveal reveal-delay-1">
+      <div class="step-num">2</div>
+      <div class="step-title">Maturity Assessment</div>
+      <div class="step-body">Structured review of Agile practices, team dynamics and delivery metrics to set a baseline.</div>
+    </div>
+    <div class="step-card reveal reveal-delay-2">
+      <div class="step-num">3</div>
+      <div class="step-title">Coaching Plan</div>
+      <div class="step-body">Time-boxed, prioritised roadmap with measurable outcomes agreed with stakeholders.</div>
+    </div>
+    <div class="step-card reveal reveal-delay-3">
+      <div class="step-num">4</div>
+      <div class="step-title">Delivery &amp; Coaching</div>
+      <div class="step-body">Embedded or advisory coaching sprints — ceremonies, metrics, tooling and capability building.</div>
+    </div>
+    <div class="step-card reveal reveal-delay-4">
+      <div class="step-num">5</div>
+      <div class="step-title">Review &amp; Adapt</div>
+      <div class="step-body">Regular retrospectives on the coaching engagement itself, with updated roadmaps and tracking.</div>
+    </div>
+  </div>
+  <div class="process-options reveal">
+    <div class="process-options-label">Engagement Options</div>
+    <div class="option-tags">
+      <span class="option-tag">Short-term sprint (2–4 weeks)</span>
+      <span class="option-tag">Rolling monthly retainer</span>
+      <span class="option-tag">Programme-level engagement</span>
+      <span class="option-tag">Training workshops</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="justify-content:center;">Get In Touch</div>
+    <h2 class="contact-title">Let's build something<br><span style="color:var(--mint);">better.</span></h2>
+    <p class="contact-sub">Ready to start with a measurable Agile coaching engagement?<br>Book a free 30-minute discovery call.</p>
+    <div class="contact-cards">
+      <a href="mailto:callmesiva@gmail.com" class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-card-label">Email</div>
+          <div class="contact-card-val">callmesiva@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/sivakumarpsk" target="_blank" class="contact-card">
+        <div class="contact-icon">🔗</div>
+        <div>
+          <div class="contact-card-label">LinkedIn</div>
+          <div class="contact-card-val">linkedin.com/in/sivakumarpsk</div>
+        </div>
+      </a>
+      <div class="contact-card" style="cursor:default;">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-card-label">Location</div>
+          <div class="contact-card-val">Amsterdam, Netherlands 🇳🇱</div>
+        </div>
+      </div>
+    </div>
+    <div class="cta-block">
+      <div class="cta-block-text">
+        <div class="cta-block-title">Book a Free 30-Min Discovery Call</div>
+        <div class="cta-block-sub">No commitment. Just a conversation about your team's challenges.</div>
+      </div>
+      <a href="mailto:callmesiva@gmail.com?subject=Discovery Call — Empirical Solutions" class="btn-white">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Empirical Solutions · Sivakumar Periasamy</span>
+  <span>Hoofddorp, Netherlands · <a href="mailto:callmesiva@gmail.com">callmesiva@gmail.com</a></span>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // animate skill bars when panel is visible
+        const bars = e.target.querySelectorAll ? e.target.querySelectorAll('.skill-bar-fill') : [];
+        bars.forEach(bar => {
+          setTimeout(() => { bar.style.width = bar.dataset.pct + '%'; }, 200);
+        });
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Also trigger skill bars from the panel itself
+  const skillsPanel = document.querySelector('.skills-panel');
+  if (skillsPanel) {
+    const panelObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+            setTimeout(() => { bar.style.width = bar.dataset.pct + '%'; }, 300);
+          });
+        }
+      });
+    }, { threshold: 0.2 });
+    panelObserver.observe(skillsPanel);
+  }
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(18,38,58,0.97)';
+    } else {
+      nav.style.background = 'rgba(18,38,58,0.85)';
+    }
+  });
+</script>
+</body>
+</html>
